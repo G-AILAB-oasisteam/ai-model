@@ -1,0 +1,19 @@
+# Experiment B — YOLO11n KITTI Car fine-tuning hyperparameters (RunPod CUDA).
+model: yolo11n.pt            # ORIGINAL COCO-pretrained weight (never a calibration checkpoint)
+data: configs/kitti_yolo.yaml
+imgsz: 640
+epochs: 100
+batch: 16                    # RTX 3090/4090 24GB; reduce if OOM (see RUNPOD.md)
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+amp: true                    # mixed precision
+patience: 20                 # early stopping
+seed: 42                     # reproducibility (same split as Experiment A)
+save_period: 10              # checkpoint every N epochs
+workers: 8
+device: 0
+project: experiments/yolo11n_finetune

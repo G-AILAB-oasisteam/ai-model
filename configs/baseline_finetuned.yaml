@@ -1,0 +1,34 @@
+# Experiment B evaluation config — FINE-TUNED single-class (Car=0) YOLO11n.
+# Same evaluation code/policy as Experiment A; only weights + class id differ.
+experiment:
+  name: yolo11n_finetune
+  out_dir: experiments/yolo11n_finetune/eval
+
+model:
+  weights: experiments/yolo11n_finetune/full/weights/best.pt   # produced by scripts/train_baseline.py --run
+  imgsz: 640
+
+coco_mapping:
+  car_class_id: 0                 # fine-tuned model: class 0 = Car (NOT COCO id 2)
+  vehicle_like_ids: {0: Car}      # single-class model has no truck/bus; classification-failure N/A
+
+inference:
+  device: cuda
+  conf_threshold: 0.25
+  nms_iou_threshold: 0.7
+  low_conf_floor: 0.01
+  candidate_floor: 0.001
+  max_det: 300
+
+evaluation:
+  tp_iou_threshold: 0.5
+  ap_iou_start: 0.5
+  ap_iou_end: 0.95
+  ap_iou_step: 0.05
+  ignore_iou_threshold: 0.5
+  localization_iou_low: 0.1
+
+benchmark:
+  warmup: 10
+  iters: 100
+  batch: 1
