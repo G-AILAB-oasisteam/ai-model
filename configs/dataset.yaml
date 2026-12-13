@@ -1,0 +1,30 @@
+# KITTI Object Detection dataset config (single-class Car occlusion study).
+# Original KITTI data is READ-ONLY; derived artifacts go under data/processed|metadata|splits.
+paths:
+  raw_images_train: data/data_object_image_2/training/image_2   # 7481 PNGs (labeled)
+  raw_images_test: data/data_object_image_2/testing/image_2     # 7518 PNGs (NO labels)
+  raw_labels_train: data/training/label_2                       # 7481 KITTI label txt
+  yolo_labels: data/processed/labels
+  yolo_images: data/processed/images
+  metadata_csv: data/metadata/objects_metadata.csv
+  splits_dir: data/splits
+
+names:
+  0: Car
+
+class_policy:
+  target_classes: [Car]                 # eval positives + YOLO class 0
+  ignore_classes: [Van, DontCare]       # neutral for Car eval (KITTI convention): neither TP nor FP
+  background_classes: [Truck, Tram, Misc, Pedestrian, Person_sitting, Cyclist]  # predictions here are FP
+
+occlusion_levels:
+  0: fully_visible      # Non-Occluded
+  1: partly_occluded    # Partially Occluded
+  2: largely_occluded   # Largely Occluded
+  3: unknown            # reported separately, EXCLUDED from main comparison
+# occlusion == -1 marks DontCare rows (ignored everywhere).
+
+split:
+  ratios: {train: 0.70, val: 0.15, test: 0.15}
+  seed: 42
+  method: random_frame  # KITTI object benchmark has no public sequence mapping; see README leakage note

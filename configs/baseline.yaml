@@ -1,0 +1,33 @@
+experiment:
+  name: yolo11n_baseline
+  out_dir: experiments/yolo11n_baseline
+
+model:
+  weights: yolo11n.pt
+  imgsz: 640
+
+# COCO-pretrained class ids used in Experiment A (COCO 80-class space).
+coco_mapping:
+  car_class_id: 2
+  vehicle_like_ids: {2: car, 5: bus, 7: truck}   # used only for classification-failure analysis
+
+inference:
+  device: mps
+  conf_threshold: 0.25     # operating point for P/R/F1 + per-object TP/FN
+  nms_iou_threshold: 0.7   # ultralytics default
+  low_conf_floor: 0.01     # POST-NMS floor (fast + deterministic; AP contribution below this is negligible)
+  candidate_floor: 0.001   # PRE-NMS candidate threshold (cheap, more complete for candidate-failure analysis)
+  max_det: 300
+
+evaluation:
+  tp_iou_threshold: 0.5            # primary match IoU
+  ap_iou_start: 0.5
+  ap_iou_end: 0.95
+  ap_iou_step: 0.05                # mAP50-95 = mean over 0.50:0.05:0.95
+  ignore_iou_threshold: 0.5        # pred overlapping an ignore GT -> ignored (not FP)
+  localization_iou_low: 0.1        # lower bound for "localization failure" band
+
+benchmark:
+  warmup: 10
+  iters: 100
+  batch: 1
