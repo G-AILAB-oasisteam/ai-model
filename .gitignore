@@ -1,0 +1,64 @@
+# ===================== Dataset =====================
+# Root dataset dir ONLY (leading slash). Does NOT match src/data/ (source code).
+/data/
+
+# ===================== Model weights & checkpoints =====================
+/weights/
+/checkpoints/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.ckpt
+
+# ===================== Experiment outputs =====================
+/runs/
+/outputs/
+/results/
+*.pkl
+*.pickle
+# Auto-generated artifacts under experiments/ (keep only *.md reports as documentation)
+experiments/**/*.csv
+experiments/**/*.png
+experiments/**/*.pdf
+experiments/**/*.jpg
+experiments/**/*.jpeg
+experiments/**/*.yaml
+experiments/**/qualitative/
+
+# Auto-generated Ultralytics data config: contains LOCAL ABSOLUTE PATHS.
+# Regenerate locally via scripts/prepare_dataset.py.
+configs/kitti_yolo.yaml
+
+# ===================== Virtual environments =====================
+.venv/
+venv/
+env/
+
+# ===================== Python cache =====================
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===================== Archives =====================
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# ===================== Env vars & credentials =====================
+.env
+.env.*
+!.env.example
+
+# ===================== IDE =====================
+.vscode/
+.idea/
+
+# ===================== OS =====================
+.DS_Store
+Thumbs.db
+._*
+.AppleDouble

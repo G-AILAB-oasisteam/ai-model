@@ -1,0 +1,16 @@
+# Verified working set (Apple Silicon M2, macOS 26.2, Python 3.12, MPS).
+# torch/torchvision are reused from the system (conda) install via --system-site-packages;
+# pin them if recreating a fully isolated env.
+ultralytics==8.4.236
+torch==2.5.1
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+seaborn
+scipy==1.18.1
+pyyaml==6.0.4
+tqdm
+tabulate==0.9.0
+lap>=0.5.12
+pillow
+opencv-python
