@@ -24,3 +24,10 @@
 
 - HEAD 6a4864d. 65 epoch 완료, 검증 mAP50–95 0.76993. last.pt 및 epoch60.pt 확인. GPU 약 1.23시간, 추정 $1.10. 중간 백업 outputs/interim/weights/epoch20.pt SHA-256 일치.
 - 이후 동일 GPU A/B 재평가, 진단, 통계 및 백업 자동 대기. 원격 logs/events 및 state/current가 최신 단계 기준.
+
+## 2026-12-21 04:27 KST
+
+- 실험 및 분석 완료. 결과 커밋 6d8ab0d. #10 #15 #16 #18 #19 #20 종료. 테스트 CUDA A/B 재현율 0.7351/0.9472, 차이 95% 구간 0.1978–0.2267. 상세 docs/EXPERIMENT_B.md.
+- 100 epoch 완료. 배포용 best.pt와 last.pt는 experiments/yolo11n_finetune/full/weights에 보관. 중단 시 재개는 학습 중 저장한 optimizer 포함 epoch 체크포인트 사용. 종료 후 최종 가중치에는 optimizer가 없을 수 있음.
+- outputs/backup-* 및 /workspace/ai-model에 raw prediction, 체크포인트, 진단 예시 5개, 로그 보관. inputs.sha256 14966개, results.sha256 270개 대조. 최초 집계 열 이름 오류 수정 후 원시 예측 재평가 일치. 별도 학습 시드 반복은 미실시.
+- 현재 GPU 추정 1.54시간 $1.37. 학습과 평가 프로세스 종료. GitHub 최종 확인 후 자동 Stop 대기.
