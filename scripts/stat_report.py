@@ -35,6 +35,8 @@ def summarize(a, b, ids, reps, seed):
     bins = a.bbox_h.map(height_bin)
     groups = {"Overall": np.ones(len(a), bool), "L1+L2": occ.isin([1, 2])}
     groups.update({f"L{k}": occ == k for k in range(3)})
+    for k in range(3):
+        groups[f"Untruncated L{k}"] = (occ == k) & (a.truncation == 0)
     for _, _, name in HEIGHT_BINS:
         for k in range(3):
             groups[f"{name} L{k}"] = (bins == name) & (occ == k)
@@ -76,7 +78,24 @@ def main():
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
     ids = (ROOT / "data/splits/test_ids.txt").read_text().split()
-    df = summarize(read_objects(args.exp_a), read_objects(args.exp_b), ids, args.reps, args.seed)
+    a, b = read_objects(args.exp_a), read_objects(args.exp_b)
+    df = summarize(a, b, ids, args.reps, args.seed)
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.6), layout="constrained")
+    rows = []
+    for label, data in [("A", a), ("B", b)]:
+        hits = data[data.detected]
+        for ax, key in zip(axes, ["confidence", "matched_iou"]):
+            values = np.sort(hits[key].to_numpy())
+            ax.step(values, np.arange(1, len(values)+1)/len(values), label=label)
+            ax.set(xlabel=key, ylabel="Cumulative fraction of TP", xlim=(0, 1), ylim=(0, 1))
+            ax.legend()
+            for level, group in hits.groupby("occlusion"):
+                q = group[key].quantile([.1,.5,.9]).values
+                rows.append([label, key, level, len(group), *q])
+    pd.DataFrame(rows, columns=["model","metric","level","n","p10","median","p90"]).to_csv(
+        out / "tp_distribution.csv", index=False)
+    fig.savefig(out/"tp_distribution.png", dpi=300)
+    plt.close(fig)
     df.to_csv(out / "paired_recall.csv", index=False)
     note = f"""# Test recall and paired differences
 
@@ -91,7 +110,7 @@ The intervals describe fixed models and do not establish causal effects of occlu
 
 """
     (out / "paired_recall.md").write_text(note + df.to_markdown(index=False, floatfmt=".4f"))
-    fig, ax = plt.subplots(figsize=(7, 6), layout="constrained")
+    fig, ax = plt.subplots(figsize=(7, 7), layout="constrained")
     y = np.arange(len(df))
     ax.axvline(0, color="0.6", lw=1)
     ax.hlines(y, 100*df.delta_lo, 100*df.delta_hi, color="#15667e")
