@@ -214,7 +214,7 @@ def main():
                         "one_detected": one, "none_detected": none,
                         "overlap_pair_recall": round(both / n, 4) if n else np.nan,
                         "pair_miss_rate": round((one + none) / n, 4) if n else np.nan,
-                        "merge_suspect(one-only)": merge})
+                        "shared_box_pairs": merge})
     ov_df = pd.DataFrame(ov_rows)
     ov_df.to_csv(out / "overlap_metrics.csv", index=False)
     print("[eval] overlap:\n", ov_df.to_string(index=False))

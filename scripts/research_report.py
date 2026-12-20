@@ -56,6 +56,9 @@ Van과 DontCare는 무시 영역으로 처리했다. AP 계산의 예측 하한�
 
 {comparison("occlusion_metrics")}
 
+shared_box_pairs는 한 예측 박스가 두 GT에 각각 IoU 0.5 이상으로 겹치는 쌍의 수다.
+두 차량을 모두 탐지한 쌍도 포함하므로 병합 실패 건수로 해석하지 않는다.
+
 {comparison("overlap_metrics")}
 
 {comparison("failure_analysis")}
