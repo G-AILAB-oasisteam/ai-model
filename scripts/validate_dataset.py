@@ -28,6 +28,17 @@ def main():
         n = len(f.read_text().split()) if f.exists() else 0
         print(f"split {s:5s}: {n} ids  ({'ok' if n else 'MISSING - run prepare_dataset.py'})")
         ok = ok and n > 0
+        if n:
+            paths = (f.parent / f"{s}.txt").read_text().splitlines()
+            ids = f.read_text().split()
+            expected = [str(yimg / f"{fid}.png") for fid in ids]
+            if paths != expected:
+                print(f"ERROR: {s} image paths must preserve /images/ for label lookup")
+                ok = False
+            labels = [ylab / f"{fid}.txt" for fid in ids]
+            if not all(x.is_file() for x in labels) or not any(x.stat().st_size for x in labels):
+                print(f"ERROR: {s} labels missing or all empty")
+                ok = False
     ky = ROOT / "configs/kitti_yolo.yaml"
     print(f"data config: {'present' if ky.exists() else 'MISSING - run prepare_dataset.py'}  ({ky})")
     print("RESULT:", "OK" if ok and ky.exists() else "INCOMPLETE")

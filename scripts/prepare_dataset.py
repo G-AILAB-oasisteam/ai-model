@@ -80,7 +80,7 @@ def main():
     for name, lst in parts.items():
         (splits_dir / f"{name}_ids.txt").write_text("\n".join(sorted(lst)))
         (splits_dir / f"{name}.txt").write_text(
-            "\n".join(str((yolo_img / f"{fid}.png").resolve()) for fid in sorted(lst)))
+            "\n".join(str(yolo_img / f"{fid}.png") for fid in sorted(lst)))
         print(f"[split] {name}: {len(lst)} frames")
 
     # ---- Ultralytics data config (Experiment B) ----
