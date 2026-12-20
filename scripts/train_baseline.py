@@ -52,6 +52,8 @@ def main():
 
     print(f"[train] mode={name} weights={weights} epochs={epochs} resume={resume}")
     model = YOLO(weights)
+    from trace_assignment import attach
+    attach(model, ROOT / cfg["project"] / name / "assignment.csv")
     model.train(
         data=str(ROOT / cfg["data"]), epochs=epochs, batch=cfg["batch"], imgsz=cfg["imgsz"],
         optimizer=cfg["optimizer"], lr0=cfg["lr0"], lrf=cfg.get("lrf", 0.01),
