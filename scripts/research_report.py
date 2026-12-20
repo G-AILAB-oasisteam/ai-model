@@ -24,6 +24,17 @@ val = read(diag/"val_grid.csv")
 assert len(val)==30
 def table(df):
     return df.to_markdown(index=False,floatfmt=".4f")
+models = {"A":root/"a_cuda", "B":full.parent/"eval"}
+def comparison(name):
+    df = pd.concat([read(path/(name+".csv")).assign(model=label)
+                    for label,path in models.items()],ignore_index=True)
+    df.to_csv(comp/(name+"_ab.csv"), index=False)
+    return table(df)
+
+ref = read(models["B"]/"per_object_results.csv").set_index(["image_id","gt_id"]).sort_index()
+rep = objects.rename(columns={"object_idx":"gt_id"}).set_index(["image_id","gt_id"]).sort_index()
+pd.testing.assert_series_equal(ref.detected.astype(int),rep.detected.astype(int))
+assert ref.index.is_unique
 report = f"""# KITTI 차량 탐지 실험 A와 B
 
 고정된 seed 42의 프레임 분할에서 COCO YOLO11n과 KITTI Car 단일 클래스 학습 모델을 비교했다.
@@ -35,6 +46,22 @@ Van과 DontCare는 무시 영역으로 처리했다. AP 계산의 예측 하한�
 {table(pd.DataFrame([a,b]).assign(model=['A','B']))}
 
 {(comp/'paired_recall.md').read_text()}
+
+## 동일 장비 추론 성능과 가림별 성능
+
+전처리 및 이미지 읽기 시간을 제외한 전방 계산과 NMS를 측정했다.
+배치 1, FP32, 워밍업 10장, 측정 100장이다. 신뢰도와 IoU 평균은 매칭된 객체에 한정된다.
+
+{comparison("inference_benchmark")}
+
+{comparison("occlusion_metrics")}
+
+{comparison("overlap_metrics")}
+
+{comparison("failure_analysis")}
+
+B의 단일 클래스 구조에서는 다른 차량 클래스 오분류를 직접 관측할 수 없다.
+기존 실패 분류표와 아래의 추가 진단은 우선순위와 정의가 다르다.
 
 ## 실패 원인과 사례
 
