@@ -19,3 +19,8 @@
 - 첫 보정 실패 원인은 resolve()로 YOLO labels 경로 유실. 분할 경로만 수정하고 ID 재대조 후 2차 보정 성공. 검증 mAP50–95 0.41922. 보정 82초(초기 준비 포함).
 - 03:48:42 원본 가중치로 full 시작. 원격 worker 994. /workspace/ai-model/experiments/yolo11n_finetune/full/weights/last.pt 매 epoch 저장. 약 0.91h, $0.81.
 - 로컬 백업 감시 bash PID 22225. 재시작 시 중복 실행 확인 후 source outputs/pod.env && caffeinate -i bash scripts/finish_research.sh 사용. outputs/backup-$RESEARCH_POD/verified와 평가 보고서를 검토하고 결과 커밋 및 원격 확인, #18–20 완료 후 reviewed 파일에 최종 커밋 해시 기록. 검증 성공 시 해당 Pod만 Stop. 서버 예약 별도 유지.
+
+## 2026-12-21 04:08 KST
+
+- HEAD 6a4864d. 65 epoch 완료, 검증 mAP50–95 0.76993. last.pt 및 epoch60.pt 확인. GPU 약 1.23시간, 추정 $1.10. 중간 백업 outputs/interim/weights/epoch20.pt SHA-256 일치.
+- 이후 동일 GPU A/B 재평가, 진단, 통계 및 백업 자동 대기. 원격 logs/events 및 state/current가 최신 단계 기준.
