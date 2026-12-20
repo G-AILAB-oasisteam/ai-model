@@ -33,8 +33,9 @@ def main():
     L.append("## Overall metrics\n"); L.append(overall.to_markdown(index=False))
     if occ is not None:
         L.append("\n## Occlusion-level (Recall / Miss / AP50)\n"); L.append(occ.to_markdown(index=False))
-    L.append("\n## Metrics pending Experiment B (same procedure as A)\n")
-    L.append("- Size x Occlusion, GT Pair-IoU Recall, Confidence distribution, failure-type distribution, "
+    if not b_present:
+        L.append("\n## Metrics pending Experiment B (same procedure as A)\n")
+        L.append("- Size x Occlusion, GT Pair-IoU Recall, Confidence distribution, failure-type distribution, "
              "inference latency/FPS. Efficiency must be compared on IDENTICAL hardware/precision/batch.\n")
     (out / "comparison_report.md").write_text("\n".join(L))
 

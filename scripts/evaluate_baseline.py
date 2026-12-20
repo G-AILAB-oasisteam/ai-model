@@ -182,7 +182,7 @@ def main():
     confs = np.round(np.arange(0.05, 0.96, 0.05), 2)
     sweep = [prf_at_threshold(scores_floor, tp_floor, n_gt, c) for c in confs]
     f1s = [s["f1"] for s in sweep]
-    best_conf = float(confs[int(np.argmax(f1s))])
+    best_conf = None if args.split == "test" else float(confs[int(np.argmax(f1s))])
     pd.DataFrame(sweep).to_csv(out / "conf_f1_sweep.csv", index=False)
 
     # ---------- occlusion ----------
@@ -310,9 +310,8 @@ def render_qualitative(viz_cache, img_dir, out, k, conf):
 
 def write_report(out, overall, occ, ov, fail, missed, best_conf, ap_by_iou, dcfg, bcfg, n_frames, n_gt):
     L = []
-    L.append("# YOLO11n Baseline on KITTI — Car Occlusion Failure Analysis (Experiment A)\n")
-    L.append("Experiment A = COCO-pretrained YOLO11n, **zero KITTI fine-tuning**, square 640x640, "
-             "car=COCO class 2. KITTI ignore policy: Van/DontCare neutral for Car.\n")
+    L.append(f"# {bcfg['experiment']['name']} KITTI evaluation\n")
+    L.append(f"Car class {bcfg['coco_mapping']['car_class_id']}. Van and DontCare are neutral.\n")
     L.append(f"- Test frames: {n_frames} | GT cars: {n_gt} | conf={overall['conf_threshold']} | "
              f"NMS IoU={overall['nms_iou']} | match IoU={overall['tp_iou_threshold']}\n")
     L.append("## 1. Overall detection performance\n")
@@ -321,7 +320,8 @@ def write_report(out, overall, occ, ov, fail, missed, best_conf, ap_by_iou, dcfg
     L.append(f"| {overall['precision']} | {overall['recall']} | {overall['f1']} | {overall['AP50']} | "
              f"{overall['AP75']} | {overall['mAP50_95']} | {overall['TP']} | {overall['FP']} | "
              f"{overall['FN']} | {overall['miss_rate']} |\n")
-    L.append(f"Best-F1 confidence (sweep) = {best_conf}\n")
+    if best_conf is not None:
+        L.append(f"Best-F1 confidence (sweep) = {best_conf}\n")
     L.append("## 2. Occlusion-level performance\n")
     L.append(occ.to_markdown(index=False))
     L.append("\n## 3. Vehicle-overlap pair recall\n")
