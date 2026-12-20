@@ -31,3 +31,7 @@
 - 100 epoch 완료. 배포용 best.pt와 last.pt는 experiments/yolo11n_finetune/full/weights에 보관. 중단 시 재개는 학습 중 저장한 optimizer 포함 epoch 체크포인트 사용. 종료 후 최종 가중치에는 optimizer가 없을 수 있음.
 - outputs/backup-* 및 /workspace/ai-model에 raw prediction, 체크포인트, 진단 예시 5개, 로그 보관. inputs.sha256 14966개, results.sha256 270개 대조. 최초 집계 열 이름 오류 수정 후 원시 예측 재평가 일치. 별도 학습 시드 반복은 미실시.
 - 현재 GPU 추정 1.54시간 $1.37. 학습과 평가 프로세스 종료. GitHub 최종 확인 후 자동 Stop 대기.
+
+## 2026-12-21 04:27:41 KST 최종 확인
+
+b28be93 원격 일치 및 백업 재검증 후 자동 Stop 성공. API 상태 EXITED 재확인. 실행 프로세스와 남은 실험 없음. 시작부터 상태 확인까지 약 1.545시간, 시간당 $0.89 기준 GPU 추정 $1.38 이내. stoppedAt 미제공으로 청구액은 미확정이며 저장소 비용은 별도. Pod와 볼륨을 삭제하지 않음. 재현 시 docs/EXPERIMENT_B.md와 결과 체크섬 참조.
