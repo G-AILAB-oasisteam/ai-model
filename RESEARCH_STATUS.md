@@ -12,3 +12,10 @@
 - #18–20, HEAD aa99c64 원격 확인. A 재검산 통과, 8 tests passed. A 재현율 0.7355, L2 0.4158. 동일 GPU A 재평가 별도 저장 예정.
 - CUDA 12.1 ultralytics 8.4.236 설치 성공. 원격 driver PID 986, state/current transfer. 입력 manifest 14966행. 전송 완료 후 state/upload.ok 생성. 학습 전 체크포인트 없음.
 - API v1 DNS 오류 후 v2 단일 Pod 조회로 SSH와 볼륨 매칭. GPU 시작 12/21 02:54:59 KST, $0.89/h, 약 $0.69 사용. logs/usage.log는 보수적으로 $0.90/h 적용. 서버 stopAt 12/22 22:14:59 KST 확인. 중지 테스트 없음. 40시간 작업 제한 및 직전 epoch 저장.
+
+## 2026-12-21 03:49 KST
+
+- 최신 코드 f476dc4. #15 완료, #18 #19 #20 진행. 모든 입력 해시 일치. A 원시 예측 검산 및 smoke 통과.
+- 첫 보정 실패 원인은 resolve()로 YOLO labels 경로 유실. 분할 경로만 수정하고 ID 재대조 후 2차 보정 성공. 검증 mAP50–95 0.41922. 보정 82초(초기 준비 포함).
+- 03:48:42 원본 가중치로 full 시작. 원격 worker 994. /workspace/ai-model/experiments/yolo11n_finetune/full/weights/last.pt 매 epoch 저장. 약 0.91h, $0.81.
+- 로컬 백업 감시 bash PID 22225. 재시작 시 중복 실행 확인 후 source outputs/pod.env && caffeinate -i bash scripts/finish_research.sh 사용. outputs/backup-$RESEARCH_POD/verified와 평가 보고서를 검토하고 결과 커밋 및 원격 확인, #18–20 완료 후 reviewed 파일에 최종 커밋 해시 기록. 검증 성공 시 해당 Pod만 Stop. 서버 예약 별도 유지.
