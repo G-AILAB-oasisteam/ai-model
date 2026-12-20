@@ -99,16 +99,22 @@ def benchmark(model, img_dir, ids, bcfg, veh_ids, car_id, device, out):
         t, hw, im0 = model.preprocess(p)
         if device == "mps":
             torch.mps.synchronize()
+        elif device.startswith("cuda"):
+            torch.cuda.synchronize()
         ta = time.perf_counter()
         raw = model.forward_raw(t)
         if device == "mps":
             torch.mps.synchronize()
+        elif device.startswith("cuda"):
+            torch.cuda.synchronize()
         tb = time.perf_counter()
         from src.analysis.pre_post_nms import extract as _ex  # noqa
         from ultralytics.utils.nms import non_max_suppression
         _ = non_max_suppression(raw, bcfg["inference"]["low_conf_floor"],
                                 bcfg["inference"]["nms_iou_threshold"],
                                 classes=veh_ids, max_det=bcfg["inference"]["max_det"])
+        if device.startswith("cuda"):
+            torch.cuda.synchronize()
         tc = time.perf_counter()
         if k >= warm:
             inf.append((tb - ta) * 1000); post.append((tc - tb) * 1000)
