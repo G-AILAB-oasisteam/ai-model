@@ -99,3 +99,7 @@ E CPU 9/9 및 통계 완료. 6186bc1, dae761a와 docs/e/REPORT.md 참조. #38 GP
 ## Experiment F (#39) 로컬 검증 종료
 
 217668f, 6b60c34 및 후속 결과는 docs/f/REPORT.md와 docs/f/PLAN.md에 기록했다. 동일 FP 899건에서 Small L2 +4.33%p, Pair +3.25%p. 고정된 같은 Pair의 P3 분리도는 감소해 해당 증류 기전은 보류한다. 다음은 위치 분포 검증이다. 로컬 테스트 14건 통과. GPU 0시간, $0. #12와 #38은 계속 열어 둔다. 후속 유료 측정은 별도 승인 필요.
+
+## Experiment G 진행 (#40, #41)
+
+기준 79e426f, G0 실행 a2caea8, G2 확장 bf85ec4, A 감사 eff866b. 사전 기준은 EXPERIMENT_G_PLAN.md. Pod 재시작 후 서버 자동 Stop 2026-12-22 10:52:36 KST 확인. 작업 마감 30분 전. 0.89 USD/h. 원격 /workspace/ai-model-g, 로컬 outputs/g/controller.log. 기존 세션 단절 시 먼저 API 상태와 outputs/g/lock 확인 후 실행 중인 Pod에만 caffeinate -i python3 -u -m scripts.g_launch --resume 사용. 새로 시작하지 않는다. G0 800 실제 학습 중, 이후 15 epoch 대조와 회귀 손실, 조건부 대체안과 G4. 신규 모델 Test 미사용. 로컬 테스트 86개 통과. #12 독립 검증 종료.
