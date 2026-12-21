@@ -60,3 +60,11 @@ b28be93 원격 일치 및 백업 재검증 후 자동 Stop 성공. API 상태 EX
 ## Experiment C 로컬 분석 (#27–32)
 
 기준 34a77b1과 원격 일치. B2 백업 323개와 실패 관측 1,951건 재검증 완료. #27 재현 기록은 docs/c/AUDIT.md에 있다. #28–32는 Validation 기반 분석·검증 단계다. GitHub Secret Scanning 비활성 확인 후 scripts/c_scan.py --history로 로컬 서명 검사를 수행했다. RunPod 접근 및 GPU 비용 없음.
+
+### Experiment C CPU 결과 확정
+
+- 감사 1bea9a7 (#27), 특징 884d1b6 (#30), 문헌 44da61c (#31), Oracle 4a45507 (#28), 재채점 1f81d68 (#29), 경계 가설과 실행 c6a473d (#32). 최신 기록은 git log -1로 확인한다. 공개 범위와 재현 지침은 EXPERIMENT_C_PLAN.md에 있다.
+- Validation의 Post Oracle Recall 상한 90.69%. Isotonic은 ECE를 개선했으나 AP가 하락했고 TP×IoU 전이 Small L2는 −2.08%p였다. C3 방향 항의 Small L2 추가 이득 0. H1 확장 중단, H3 보류. H2 F1−F2 우선 검증 제안, F3 면적 마스크는 Train 20,041개 적용 완료. 효과 미확정.
+- docs/c/seed_summary.csv, paired_val.csv, direction.csv, boundary.csv 참조. CPU 재현본 outputs/c-run.HuHYYxeR에서 감사 JSON 및 15개 CSV가 시간 열 제외 허용오차 내 일치했다. 전체 45개, 격리 C 시험 12개 통과. 실행 중 셸 파일에 요약 단계를 추가해 기존 프로세스가 경계 집계 직후 구문 오류로 종료됐다. 요약·시험·비교를 해당 디렉터리에서 이어 실행했다. 재발 방지를 위해 전체 명령 블록을 시작 전에 파싱하고 HEAD를 고정하도록 수정했다. 최종 스크립트는 bash -n과 --verify로 확인했다.
+- 로컬 이력과 단계별 변경 파일의 제한된 서명 검사에서 탐지 0건. GitHub Secret Scanning 비활성. 자동 승인 검토에서 일괄 이슈 변경이 거절돼 번호와 제목을 재조회하고 C 이슈만 명시해 기록했다. 기존 B2 자료는 그대로다.
+- 이번 단계 GPU 0시간, 비용 $0. 실행 중 학습 없음. CPU 재현은 bash scripts/c_run.sh 로 시작한다. 다음 유료 실험은 승인 후 F1/F2 6회, 약 2.5~4시간($2.23~3.56) 예상. C Test 평가, 외부 검증, GPU/NPU 성능 측정은 아직 하지 않았다.

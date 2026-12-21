@@ -20,3 +20,5 @@ C0는 확률 보정 대조로만 유지한다. C1과 C3는 작은 L2에서 재�
 로컬 Python 3.12, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1, scikit-learn 1.4.2, torch 2.5.1, torchvision 0.20.1, Ultralytics 8.4.236, Matplotlib 3.11.2를 사용했다. sklearn의 L-BFGS가 SciPy의 지원되지 않는 출력 옵션 iprint를 전달해 경고가 있었고 수렴 실패 경고는 없었다. 분석 코드에서 pandas의 gt 메서드와 동일한 열 이름 충돌은 키 접근으로 수정하고 재산출했다.
 
 [KITTI 공식 안내](https://www.cvlibs.net/datasets/kitti/)에 따라 Andreas Geiger, Philip Lenz, Raquel Urtasun 등 KITTI 저작진의 CC BY-NC-SA 3.0 조건을 준수한다. 원본 접근은 별도로 취득해야 한다. 기업의 별도 공개 규정 및 상업적 사용 권한은 확인되지 않았다. 사용자 승인 범위의 자체 연구 코드와 문서·집계만 공개한다. 제3자 원문과 외부 구현, KITTI 영상·라벨, 원시 예측·가중치를 포함하지 않는다. 로컬 Git 서명 검사는 모든 비밀을 탐지한다는 보장이 없다.
+
+[Seed 요약](docs/c/seed_summary.csv)은 순위 실험과 DFL 실험의 Seed별 지표에서 표본 표준편차를 계산한다. scripts/c_compare.py --compare 실행경로 검사는 감사 JSON과 CSV 전체를 비교한다. 세 시간 측정 열만 제외하고 rtol 1e-7, atol 1e-9를 적용한다.
