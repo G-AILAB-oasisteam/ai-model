@@ -1,0 +1,16 @@
+{
+  "seed": 20261221,
+  "devkit_sha256": "ce0b76b69c0c5f89690a0d65b7302bbbdb962a0c7e8aba6efc7050d1b04b4cf1",
+  "groups": [
+    99,
+    21,
+    21
+  ],
+  "random_candidates": 12000,
+  "refined": 16,
+  "ratio": [
+    0.7,
+    0.15,
+    0.15
+  ]
+}

@@ -39,10 +39,11 @@ All tunables live in `configs/dataset.yaml` and `configs/baseline.yaml`.
 - **Per-level AP** ignores other-level cars (so they are not counted as FP for the level).
 
 ## Data leakage caveat (important)
-KITTI's *object* benchmark frames are shuffled and carry **no public sequence mapping**, so a
-true sequence-disjoint split is not possible from this download. The split is a seeded
-(`seed=42`) random frame split (70/15/15). Near-duplicate frames from the same drive *may*
-therefore straddle splits — a mild optimistic bias for Experiment B. Documented, not hidden.
+KITTI's official development kit supplies a raw-drive mapping. The original seed-42
+random frame split placed all 4,167 test cars on drives represented in training.
+Treat A/B as exploratory. See [audit](docs/review/REVIEW.md) and
+[B2 plan](EXPERIMENT_B2_PLAN.md) for the frozen drive-disjoint protocol.
+Different drives can still cover similar places.
 
 ## Outputs (`experiments/yolo11n_baseline/`)
 CSVs: `dataset_statistics`, `occlusion_distribution`, `overall_metrics`, `occlusion_metrics`,

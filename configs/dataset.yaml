@@ -27,4 +27,4 @@ occlusion_levels:
 split:
   ratios: {train: 0.70, val: 0.15, test: 0.15}
   seed: 42
-  method: random_frame  # KITTI object benchmark has no public sequence mapping; see README leakage note
+  method: random_frame  # Historical A/B only. B2 uses configs/b2/manifest.csv
