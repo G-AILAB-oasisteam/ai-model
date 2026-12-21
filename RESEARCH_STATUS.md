@@ -95,3 +95,7 @@ docs/d/REPORT.md에서 F1−F2 Small L2 +1.50%p, F1−B2 −1.33%p. 채택 보�
 B2 Validation 3 seed × 3 해상도 CPU 추론 진행. docs/e/PLAN.md 기준. GPU 미사용.
 
 E CPU 9/9 및 통계 완료. 6186bc1, dae761a와 docs/e/REPORT.md 참조. #38 GPU 실측 대기, 추가 비용 $0. 960 FPPI 초과, 800 후속 검증 후보. #12 유지. 재개 시 shasum -a 256 -c docs/e/cache.sha256 실행.
+
+## Experiment F (#39) 로컬 검증 종료
+
+217668f, 6b60c34 및 후속 결과는 docs/f/REPORT.md와 docs/f/PLAN.md에 기록했다. 동일 FP 899건에서 Small L2 +4.33%p, Pair +3.25%p. 고정된 같은 Pair의 P3 분리도는 감소해 해당 증류 기전은 보류한다. 다음은 위치 분포 검증이다. 로컬 테스트 14건 통과. GPU 0시간, $0. #12와 #38은 계속 열어 둔다. 후속 유료 측정은 별도 승인 필요.

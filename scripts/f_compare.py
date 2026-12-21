@@ -21,7 +21,7 @@ def main():
     frames = targets()
     folds = pd.read_csv('docs/e/folds.csv').set_index(['seed','size_px','fold'])
     ref = pd.read_csv('docs/e/metrics.csv').set_index(['seed','size_px'])
-    result = []
+    result,clusters = [],[]
     for seed in SEEDS:
         objects,pairs = [],[]
         for k in (640,800):
@@ -57,6 +57,9 @@ def main():
                 mask = np.ones(len(s),bool) if name=='all' else s.get(name)
                 if name=='pair':
                     x,y = [r[mode].values[a]&r[mode].values[b] for r in objects]
+                    if mode=='equal':
+                        clusters.append(pd.DataFrame(dict(drive=s.drive.values[a],
+                                             delta=y.astype(int)-x.astype(int))))
                     extra = {}
                 else:
                     x,y = [r[mode].values[mask] for r in objects]
@@ -69,6 +72,12 @@ def main():
         local['state'] = np.select([s.equal[mask]&t.equal[mask],s.equal[mask],t.equal[mask]],
                                    ['both','student','teacher'],'neither')
         local.to_csv(f'outputs/f/state_{seed}.csv',index=False)
+    counts = pd.concat(clusters).groupby('drive').delta.agg(['sum','count']).reindex(range(21),fill_value=0)
+    w = np.random.default_rng(39).multinomial(21,np.ones(21)/21,10000)
+    x,n = (w@counts.values).T
+    lo,hi = np.quantile(x[n>0]/n[n>0],[.025,.975])
+    pd.DataFrame([dict(delta=counts['sum'].sum()/counts['count'].sum(),drives=(counts['count']>0).sum(),
+                       low=lo,high=hi,valid=(n>0).sum())]).to_csv('docs/f/pair_ci.csv',index=False)
     tab = pd.DataFrame(result)
     tab.to_csv('docs/f/paired.csv',index=False)
     print(tab.groupby(['mode','group']).mean().drop(columns=['seed','n']).to_string())
