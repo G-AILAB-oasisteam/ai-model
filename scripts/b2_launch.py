@@ -137,6 +137,29 @@ def sha(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
+def required_artifacts():
+    base = Path('experiments/b2')
+    config = base/'config'
+    files = {config/name for name in (
+        'manifest.csv', 'train.yaml', 'split.json', 'near_test.txt', 'train_ids.txt',
+        'val_ids.txt', 'test_ids.txt', 'dataset.yaml', 'train_data.yaml', 'source',
+        'packages.txt', 'SHA256SUMS', 'VISUAL.sha256')}
+    for model in ('a2', 'b42', 'b123', 'b2026'):
+        files.add(config/(model+'.yaml'))
+        files.update(base/model/name for name in (
+            'predictions_val.pkl', 'predictions_test.pkl', 'overall_metrics.csv',
+            'per_object_results.csv', 'experiment_config.yaml', 'inference_benchmark.csv',
+            'overlap_metrics.csv', 'kitti.json', 'strata.csv', 'occlusion_metrics.csv',
+            'failure_analysis.csv'))
+        if model != 'a2':
+            files.update(base/model/'full'/name for name in (
+                'weights/best.pt', 'weights/last.pt', 'results.csv', 'assignment.csv'))
+            files.update(base/model/'diagnostics'/(name+'.csv') for name in (
+                'objects', 'val_grid', 'pairs', 'tal_replay', 'failure_counts',
+                'untruncated', 'pair_recall'))
+    return files
+
+
 def verify(dest):
     listed = set()
     for line in (dest/'results.sha256').read_text().splitlines():
@@ -144,16 +167,19 @@ def verify(dest):
         p = Path(name)
         require(not p.is_absolute() and '..' not in p.parts and p.parts[:2] == ('experiments','b2'),
                 'Invalid artifact path')
+        require(p not in listed and (dest/p).is_file(), 'Duplicate or missing '+name)
         require(sha(dest/p)==digest, 'Checksum mismatch '+name)
         listed.add(p)
-    for seed in [42,123,2026]:
-        for name in ['best.pt','last.pt']:
-            require(Path(f'experiments/b2/b{seed}/full/weights/{name}') in listed,
-                    'Missing checkpoint in manifest')
+    for p in sorted(required_artifacts()):
+        require(p in listed and (dest/p).stat().st_size > 0, 'Missing or empty '+str(p))
+        frozen = ROOT/'configs/b2'/p.name
+        if p.parent.name == 'config' and frozen.is_file():
+            require(sha(dest/p) == sha(frozen), 'Frozen config mismatch '+str(p))
     for name in PUBLIC:
         p = Path('experiments/b2/report')/name
         require(p in listed and 0 < (dest/p).stat().st_size < 5_000_000, 'Missing or oversized '+name)
-    require(PUBLIC and (dest/'state/complete').exists(), 'Incomplete backup')
+    marker = dest/'state/complete'
+    require(PUBLIC and marker.is_file() and marker.read_text().strip(), 'Incomplete backup')
 
 
 def backup(pod):

@@ -1,4 +1,3 @@
-import hashlib
 from pathlib import Path
 from unittest.mock import Mock
 import sys
@@ -37,17 +36,49 @@ def test_refuse_wrong_pod(monkeypatch):
     assert mock.call_count==2
 
 
-def test_backup_integrity(tmp_path):
+@pytest.fixture
+def backup_files(tmp_path):
     dest=tmp_path/'experiments/b2'
     (tmp_path/'state').mkdir()
-    (tmp_path/'state/complete').touch()
+    (tmp_path/'state/complete').write_text('done')
     files=[dest/'report'/x for x in b.PUBLIC]
-    files.extend(dest/f'b{s}/full/weights/{n}.pt' for s in (42,123,2026) for n in ('best','last'))
+    files.extend(tmp_path/p for p in sorted(b.required_artifacts()))
     for p in files:
         p.parent.mkdir(parents=True,exist_ok=True)
-        p.write_bytes(b'ok')
+        frozen=b.ROOT/'configs/b2'/p.name
+        p.write_bytes(frozen.read_bytes() if p.parent.name=='config' and frozen.is_file() else b'ok')
+    return files
+
+
+def manifest(tmp_path, files):
     sums=tmp_path/'results.sha256'
-    sums.write_text(''.join(f'{hashlib.sha256(b"ok").hexdigest()}  {p.relative_to(tmp_path)}\n' for p in files))
+    sums.write_text(''.join(f'{b.sha(p)}  {p.relative_to(tmp_path)}\n' for p in files))
+    return sums
+
+
+@pytest.mark.parametrize('case', ['omitted', 'empty', 'stale', 'duplicate', 'marker'])
+def test_incomplete_backup(tmp_path, backup_files, case):
+    base=tmp_path/'experiments/b2'
+    pred=base/'b123/predictions_test.pkl'
+    if case=='omitted':
+        backup_files.remove(pred)
+        pred.unlink()
+    elif case=='empty':
+        (base/'b42/diagnostics/objects.csv').write_bytes(b'')
+    elif case=='stale':
+        (base/'config/manifest.csv').write_bytes(b'wrong')
+    elif case=='duplicate':
+        backup_files.append(pred)
+    else:
+        (tmp_path/'state/complete').write_bytes(b'')
+    manifest(tmp_path, backup_files)
+    with pytest.raises(RuntimeError):
+        b.verify(tmp_path)
+
+
+def test_backup_integrity(tmp_path, backup_files):
+    files=backup_files
+    sums=manifest(tmp_path, files)
     b.verify(tmp_path)
     files[-1].write_bytes(b'bad')
     with pytest.raises(RuntimeError):

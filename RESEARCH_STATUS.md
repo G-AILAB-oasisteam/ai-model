@@ -43,3 +43,7 @@ b28be93 원격 일치 및 백업 재검증 후 자동 Stop 성공. API 상태 EX
 - CPU 데이터 검증과 로더, 캐시 회귀 및 모의 장애 복구 시험 완료. 백업의 smoke_test.py가 중복 수집되던 문제는 pytest.ini로 tests에 한정했다. 28개 테스트 통과. 최초 후보의 소형 L2 단일 주행 편중을 동결 전 주행 기여 벌점으로 완화했다.
 - #21–24 로컬 준비 범위 완료. #25 실제 A2/B2 대기. 실행 중인 B2 프로세스·체크포인트 없음. Pod 재기동과 API 호출 없음. 이번 GPU 비용 $0. 예상 2~3시간, 기존 요금 기준 $1.78~2.67.
 - 향후 유료 실행 승인 및 기존 Pod 시작 후 저장소에서 caffeinate -i .venv/bin/python scripts/b2_launch.py --execute 로 실행·재개한다. 원격 /workspace/ai-model-b2/state/current, logs/events 및 experiments/b2/b{seed}/full/weights/last.pt를 확인한다. 백업 outputs/b2-backup. 중복 실행 방지와 종료 조건 및 미검증 범위는 EXPERIMENT_B2_PLAN.md 참조.
+
+### #26 동결 후 재검증
+
+원본 전체 재스캔 및 주행별·분할별 CSV와 JSON 독립 재계산 통과. 동결 체크섬 유지. 원시 예측이 체크섬 목록과 백업에서 동시에 누락되면 검사를 통과할 수 있던 문제를 필수 목록 대조로 수정했다. 오프라인 실행기, 셸 문법, 로컬 테스트 33개 통과. 실제 원격 백업·종료는 #25에서 검증할 예정이다. Pod 호출 및 추가 GPU 사용 없음.
