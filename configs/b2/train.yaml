@@ -1,0 +1,43 @@
+model: yolo11n.pt
+training_seeds: [42, 123, 2026]
+ultralytics: 8.4.236
+train:
+  epochs: 100
+  patience: 20
+  batch: 16
+  imgsz: 640
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  amp: true
+  save_period: 10
+  workers: 8
+  device: 0
+  deterministic: true
+  fraction: 1.0
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  bgr: 0.0
+  mosaic: 1.0
+  close_mosaic: 10
+  mixup: 0.0
+  cutmix: 0.0
+  copy_paste: 0.0
+  copy_paste_mode: flip
+  auto_augment: randaugment
+  erasing: 0.4
+  rect: false
+  multi_scale: 0.0
+  val: true
+  split: val
