@@ -16,6 +16,24 @@ def deadline(rate,start):
     return int(start+min(27600,12*3600/rate))
 
 
+def request_start(pid):
+    import json
+    key=(Path.home()/'.config/runpod/api_key').read_text().strip()
+    require(key and not any(c in key for c in ('"',chr(92),chr(10),chr(13))),'Invalid key format')
+    r=subprocess.run(['curl','-q','-sS','--max-time','20','-K','-','-H','Content-Type: application/json',
+        '--data',json.dumps(dict(action='start')),'-w',chr(10)+'%{http_code}',
+        'https://api.runpod.io/v2/pods/'+pid+'/action'],
+        input='header = "Authorization: Bearer '+key+'"'+chr(10),text=True,capture_output=True)
+    body,_,code=r.stdout.rpartition(chr(10))
+    if not code.startswith('2'):
+        try:
+            msg=str(json.loads(body).get('detail','')).replace(key,'[redacted]')
+        except ValueError:
+            msg='unknown'
+        print('start HTTP',code,'curl',r.returncode,re.sub(r'[a-zA-Z0-9_-]{16,}','[id]',msg)[:220],flush=True)
+        require(describe(pid)['status']!='EXITED','Start declined')
+
+
 def boot(start):
     pid,v=settings()
     p=describe(pid)
@@ -26,9 +44,12 @@ def boot(start):
         require(z['billingMode']=='PREPAID' and float(z['balanceAmount'])>=15,'Insufficient funds')
         require(p['status']=='EXITED' and 'start' in p['actions'],'Expected EXITED')
         deadline(float(p['cost']),time.time())
+        if START.exists():
+            require(not p.get('stopAt') and timestamp(p['startedAt']).timestamp()<float(START.read_text()),'Previously started')
+            START.rename(LOCAL/('declined-'+str(int(time.time()))))
         with START.open('x') as f:
             f.write(str(time.time()))
-        api('pods/'+pid+'/action','POST',{'action':'start'})
+        request_start(pid)
     for _ in range(60):
         try:
             p=describe(pid)
@@ -92,7 +113,7 @@ def execute(action):
     with (LOCAL/'lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         src=LOCAL/'revision'
-        if action=='--start':
+        if action=='--start' and not src.exists():
             with src.open('x') as f:
                 f.write(run('git','rev-parse','HEAD'))
         revision=src.read_text().strip()
