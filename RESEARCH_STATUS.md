@@ -93,3 +93,5 @@ docs/d/REPORT.md에서 F1−F2 Small L2 +1.50%p, F1−B2 −1.33%p. 채택 보�
 
 ## Experiment E (#38)
 B2 Validation 3 seed × 3 해상도 CPU 추론 진행. docs/e/PLAN.md 기준. GPU 미사용.
+
+E CPU 9/9 및 통계 완료. 6186bc1, dae761a와 docs/e/REPORT.md 참조. #38 GPU 실측 대기, 추가 비용 $0. 960 FPPI 초과, 800 후속 검증 후보. #12 유지. 재개 시 shasum -a 256 -c docs/e/cache.sha256 실행.
