@@ -31,6 +31,8 @@ def classify_missed_cars(gt_boxes, missed_idx, car_pred_match_gt,
     car_post_boxes = np.asarray(car_post_boxes, float).reshape(-1, 4)
     car_post_conf = np.asarray(car_post_conf, float)
     veh_post_boxes = np.asarray(veh_post_boxes, float).reshape(-1, 4)
+    # Public helper may also receive unfiltered truck/bus detections.
+    veh_post_boxes = veh_post_boxes[np.asarray(veh_post_conf, float).reshape(-1) >= conf]
     cand_boxes = np.asarray(cand_boxes, float).reshape(-1, 4)
     cand_conf = np.asarray(cand_conf, float)
     car_op = car_post_conf >= conf
