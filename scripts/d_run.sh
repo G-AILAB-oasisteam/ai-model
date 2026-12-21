@@ -36,7 +36,8 @@ stage(){
             date -u >"state/$name.ok"
             return 0
         else
-            echo "$(date -u) $name failed=$?" >>logs/events
+            rc=$?
+            echo "$(date -u) $name failed=$rc" >>logs/events
         fi
         sleep 8
     done
@@ -63,7 +64,7 @@ for seed in 42 123 2026; do
         dir=experiments/d/$name
         stage val_$name python scripts/run_baseline.py --dataset-config outputs/b2/dataset.yaml --baseline-config "outputs/b2/$name.yaml" --split val
         stage speed_$name python scripts/d_worker.py speed "$name"
-        stage kitti_$name python scripts/b2_kitti.py --pred "$dir/predictions_val.pkl" --ids configs/b2/val_ids.txt --out "$dir/kitti.json"
+        stage r40_$name python scripts/d_kitti.py "$dir"
     done
 done
 stage report python scripts/d_eval.py
