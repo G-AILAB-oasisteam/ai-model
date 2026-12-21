@@ -105,3 +105,9 @@ E CPU 9/9 및 통계 완료. 6186bc1, dae761a와 docs/e/REPORT.md 참조. #38 GP
 기준 79e426f, G0 실행 a2caea8, G2 확장 bf85ec4, A 감사 eff866b. 사전 기준은 EXPERIMENT_G_PLAN.md. Pod 재시작 후 서버 자동 Stop 2026-12-22 10:52:36 KST 확인. 작업 마감 30분 전. 0.89 USD/h. 원격 /workspace/ai-model-g, 로컬 outputs/g/controller.log. 기존 세션 단절 시 먼저 API 상태와 outputs/g/lock 확인 후 실행 중인 Pod에만 caffeinate -i python3 -u -m scripts.g_launch --resume 사용. 새로 시작하지 않는다. G0 800 실제 학습 중, 이후 15 epoch 대조와 회귀 손실, 조건부 대체안과 G4. 신규 모델 Test 미사용. 로컬 테스트 86개 통과. #12 독립 검증 종료.
 
 G0 seed 42는 61 epoch 완료. #38 GPU 측정 9건 확인, 7a4bea5로 종료. G1의 탐색 A에서 Pair 단일 87/193, 중첩 GT 경쟁 31건. 다음은 사전 정의된 동일 학습량 회귀 방향 실험이다.
+
+G0 세 seed 61/53/72 epoch 완료. 15 epoch seed 42 control 대비 pair A에서 Pair +3.11%p, L2 +2.01%p, mAP −0.61%p, FPPI −0.006. 기존 탐색 기준 통과로 G4 시작. G5는 미실행. 정식 기준은 그대로 적용한다.
+
+## Experiment G 종료
+
+a332ad7 자동 결과 Push 후 Stop 및 EXITED 재조회 완료. 총 8회 학습, 약 2시간 50분, GPU 약 $2.53. 원격 /workspace/ai-model-g, 로컬 outputs/g-backup. 필수 133개 및 전송 292개 SHA 일치, best/last 16개 CPU forward 통과. #40/#41의 결과는 docs/g/REPORT.md 및 docs/g/results. G4 고정 Pair +1.12%p, L2 +1.49%p이나 C와 seed·주행 민감도 기준 미달로 미채택. 재시작 금지. 다음 과제는 독립 고중첩 구간 확보와 1→2 및 2→1 동시 분석. 재현 절차는 보고서 참조. 마지막 변경은 git log -1 -- docs/g로 확인한다.
