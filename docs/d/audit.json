@@ -1,0 +1,94 @@
+{
+  "models": [
+    {
+      "model": "b42",
+      "zero_area": 0,
+      "maximum": 0.0
+    },
+    {
+      "model": "f1_42",
+      "best": 63,
+      "epochs": 83,
+      "seconds": 1711.92,
+      "zero_area": 193,
+      "maximum": 0.028998374938964844,
+      "delta_mAP_clean": 2.6145151136525158e-05
+    },
+    {
+      "model": "f2_42",
+      "best": 52,
+      "epochs": 72,
+      "seconds": 1310.88,
+      "zero_area": 0,
+      "maximum": 0.0
+    },
+    {
+      "model": "b123",
+      "zero_area": 0,
+      "maximum": 0.0
+    },
+    {
+      "model": "f1_123",
+      "best": 49,
+      "epochs": 69,
+      "seconds": 1273.73,
+      "zero_area": 0,
+      "maximum": 0.0
+    },
+    {
+      "model": "f2_123",
+      "best": 56,
+      "epochs": 76,
+      "seconds": 1394.26,
+      "zero_area": 0,
+      "maximum": 0.0
+    },
+    {
+      "model": "b2026",
+      "zero_area": 0,
+      "maximum": 0.0
+    },
+    {
+      "model": "f1_2026",
+      "best": 63,
+      "epochs": 83,
+      "seconds": 1499.06,
+      "zero_area": 0,
+      "maximum": 0.0
+    },
+    {
+      "model": "f2_2026",
+      "best": 24,
+      "epochs": 44,
+      "seconds": 793.786,
+      "zero_area": 0,
+      "maximum": 0.0
+    }
+  ],
+  "crossed": [
+    {
+      "comparison": "F1-F2",
+      "seed_delta": [
+        0.0575,
+        -0.095,
+        0.0825
+      ],
+      "sd": 0.09607939425287818,
+      "lo": -0.08956681436567163,
+      "hi": 0.13314595660749493,
+      "valid": 9999
+    },
+    {
+      "comparison": "F1-B2",
+      "seed_delta": [
+        -0.0075,
+        -0.055,
+        0.0225
+      ],
+      "sd": 0.039077913625644514,
+      "lo": -0.09912189247728961,
+      "hi": 0.04845078777093806,
+      "valid": 9999
+    }
+  ]
+}

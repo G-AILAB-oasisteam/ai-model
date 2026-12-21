@@ -80,3 +80,9 @@ b28be93 원격 일치 및 백업 재검증 후 자동 Stop 성공. API 상태 EX
 사전 조건 a354f69, 학습·평가 소스 a4bd97c. 기존 4090과 볼륨 재사용, 선불 잔액 및 $0.89/h 확인. 첫 start 요청 실패 후 EXITED와 기존 시작 시각을 재검증하고 재시도했다. 2026-12-21 12:41:32 UTC 시작, 서버 18:41:32 UTC Stop 예약 확인. GPU 6시간 상한 약 $5.34. B2 세 checkpoint와 데이터 해시 및 CUDA 환경 통과. 기존 34개 이슈 검토 결과 docs/d/ISSUES.md. 13건 중 12개 완료, #12 미완료.
 
 로컬 outputs/d-live.log와 원격 /workspace/ai-model-d/state/current 및 logs/events 기록. 중단 시 같은 실행의 outputs/d-source를 유지하고 Pod가 RUNNING일 때만 caffeinate -i .venv/bin/python scripts/d_launch.py --resume 사용. state/*.ok와 experiments/d/f*/weights/last.pt로 재개한다. outputs/d-backup에 백업 대조 후 공개용 표·그래프만 게시하고 Stop한다. 원격 제어는 기존 SSH 프록시를 썼으며 재현용 스크립트에는 접속 식별자를 저장하지 않았다.
+
+### D 유료 실행 종료 및 사후 검증 (#36)
+
+6개 훈련 완료. F1 완료 Epoch 83/69/83, F2 72/76/44. KITTI에서 경계로 잘린 면적 0 박스로 중단돼 평가 전용 1329a30을 적용하고 완료 단계부터 복구했다. 학습 재개 경로 9f77db8은 재학습 없이 로컬 테스트했다. 결과 a0f95b4. 원격·로컬 해시 243개 대조, 로컬 KITTI 9개 재생 및 표 6개 일치. Stop 후 2026-12-22 00:17:46 KST에 EXITED 재확인. 약 2.60시간, GPU 추정 $2.32. 청구 조회 마지막 구간은 미확정. 추가 결제 없음.
+
+docs/d/REPORT.md에서 F1−F2 Small L2 +1.50%p, F1−B2 −1.33%p. 채택 보류. 유료 프로세스와 재개할 훈련 없음. #37 교사 적합성 분석은 CPU로만 수행한다. 기존 이슈 감사 후 #12는 미완료로 유지했다.
