@@ -41,7 +41,7 @@ class FusionTrainer(DetectionTrainer):
         if weights is not None and isinstance(weights.model[16],Residual):
             if weights.model[16].variant!=variant:
                 raise ValueError('Incorrect checkpoint variant')
-            model=install(super().get_model(cfg,None,verbose),variant)
+            model=install(super().get_model(cfg,weights,verbose),variant)
             model.load_state_dict(weights.float().state_dict(),strict=True)
             return model
         if weights is None:
