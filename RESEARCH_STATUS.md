@@ -74,3 +74,9 @@ b28be93 원격 일치 및 백업 재검증 후 자동 Stop 성공. API 상태 EX
 기준 a89381f에서 B2 로컬 백업 323개 해시 재확인. #33 d740801의 docs/c/EQUAL_FP.md에 Validation 899 FP에서 TP×IoU의 Small L2 변화 −2.08%p, GT IoU Oracle +19.17%p를 기록했다. #34 11c95b2의 docs/c/MASKS.md에 Train 경계 단독 1726개, 중첩 제거 결합 1610개 유효 GT를 기록했다. H1 현재 방식은 확장하지 않고 H3는 계속 보류한다. H2의 F1/F2 비교를 먼저 수행하고, F3에는 공통 표본 대조를 추가한다.
 
 신규 두 분석을 격리 재실행해 CSV 3개 재현. 기존 재현본 포함 CSV 18개, 감사 JSON 대조 통과. 전체 테스트 49개 통과, sklearn iprint 경고 3회. 재실행은 bash scripts/c_run.sh, 해시 검증은 --verify 옵션 사용. 실행기 통합 후 전체 장시간 분석은 반복하지 않았다. 마지막 기록 커밋은 git log -1 -- RESEARCH_STATUS.md로 확인한다. 새 Test 평가·GPU 학습·RunPod 접근 없음. 현재 GPU 비용 $0, 다음 F1/F2 6회 추정 2.5~4시간, $2.23~3.56.
+
+## Experiment D 실행 중 (#35–37)
+
+사전 조건 a354f69, 학습·평가 소스 a4bd97c. 기존 4090과 볼륨 재사용, 선불 잔액 및 $0.89/h 확인. 첫 start 요청 실패 후 EXITED와 기존 시작 시각을 재검증하고 재시도했다. 2026-12-21 12:41:32 UTC 시작, 서버 18:41:32 UTC Stop 예약 확인. GPU 6시간 상한 약 $5.34. B2 세 checkpoint와 데이터 해시 및 CUDA 환경 통과. 기존 34개 이슈 검토 결과 docs/d/ISSUES.md. 13건 중 12개 완료, #12 미완료.
+
+로컬 outputs/d-live.log와 원격 /workspace/ai-model-d/state/current 및 logs/events 기록. 중단 시 같은 실행의 outputs/d-source를 유지하고 Pod가 RUNNING일 때만 caffeinate -i .venv/bin/python scripts/d_launch.py --resume 사용. state/*.ok와 experiments/d/f*/weights/last.pt로 재개한다. outputs/d-backup에 백업 대조 후 공개용 표·그래프만 게시하고 Stop한다. 원격 제어는 기존 SSH 프록시를 썼으며 재현용 스크립트에는 접속 식별자를 저장하지 않았다.
