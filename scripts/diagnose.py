@@ -44,7 +44,7 @@ def replay(head, raw, gt, hw):
     return tal.counts
 
 
-def diagnose(iou, scores, post_iou, hit):
+def diagnose(iou, scores, post_iou, hit, uncapped=None):
     qualified = scores[iou >= .5]
     best = qualified.max(initial=0.)
     overlap = iou[scores >= .25].max(initial=0.)
@@ -53,14 +53,15 @@ def diagnose(iou, scores, post_iou, hit):
     elif post_iou.max(initial=0.) >= .5:
         reason = 'matching_competition'
     elif best >= .25:
-        reason = 'nms_or_max_det'
+        reason = 'nms_or_max_det' if uncapped is None else (
+            'max_det' if uncapped.max(initial=0.) >= .5 else 'nms_suppression')
     elif best >= .001:
         reason = 'low_score'
     elif overlap >= .1:
         reason = 'localization'
     else:
         reason = 'no_support'
-    return dict(reason=reason, best_score_iou50=best, best_iou_conf25=overlap,
+    return dict(reason=reason, best_iou_any=iou.max(initial=0.), best_score_iou50=best, best_iou_conf25=overlap,
                 pre_count=int(((iou >= .5) & (scores >= .25)).sum()),
                 post_count=int((post_iou >= .5).sum()))
 
@@ -68,6 +69,7 @@ def diagnose(iou, scores, post_iou, hit):
 @torch.no_grad()
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument('--dataset-config',type=Path,default=ROOT/'configs/dataset.yaml')
     p.add_argument('--weights', required=True)
     p.add_argument('--device', default='0')
     p.add_argument('--out', type=Path, default=ROOT/'experiments/diagnostics')
@@ -76,7 +78,7 @@ def main():
     out.mkdir(exist_ok=True, parents=True)
     model = YoloBaseline(args.weights, 640, 'cuda:'+args.device if args.device.isdigit() else args.device)
     assert len(model.names) == 1
-    paths = yaml.safe_load((ROOT/'configs/dataset.yaml').read_text())['paths']
+    paths = yaml.safe_load(args.dataset_config.read_text())['paths']
     meta = pd.read_csv(ROOT/paths['metadata_csv'], dtype={'image_id': str})
     coords = ['x1','y1','x2','y2']
     rows, pairs, grid = [], [], []
@@ -94,7 +96,8 @@ def main():
                 counts = replay(model.net.model[-1], raw, gt, hw)
             raw = raw.cpu()
             for threshold in ([.5,.6,.7,.8,.9] if split == 'val' else [.7]):
-                post = non_max_suppression(raw.clone(), .01, threshold, max_det=300)[0]
+                uncapped = non_max_suppression(raw.clone(), .01, threshold, max_det=raw.shape[-1])[0]
+                post = uncapped[:300]
                 boxes = ops.scale_boxes((640,640), post[:,:4].clone(), hw).numpy()
                 scores = post[:,4].numpy()
                 for conf in ([.05,.1,.25,.4,.5,.75] if split == 'val' else [.25]):
@@ -111,12 +114,14 @@ def main():
             candidates = candidates[candidates[:,4] >= .001]
             pre = ops.scale_boxes((640,640), ops.xywh2xyxy(candidates[:,:4]), hw).numpy()
             before, after = iou_matrix(gt, pre), iou_matrix(gt, pred)
+            full = uncapped[uncapped[:,4]>=.25,:4].clone()
+            full_iou = iou_matrix(gt, ops.scale_boxes((640,640),full,hw).numpy())
             mutual = iou_matrix(gt, gt)
             for i,j in combinations(range(len(gt)),2):
                 pairs.append(dict(image_id=fid, a=cars.iloc[i].object_idx, b=cars.iloc[j].object_idx,
                                   overlap=bin_label(mutual[i,j]), both=int(hits[i] and hits[j])))
             for i, car in enumerate(cars.itertuples()):
-                d = diagnose(before[i], candidates[:,4].numpy(), after[i], hits[i])
+                d = diagnose(before[i], candidates[:,4].numpy(), after[i], hits[i], full_iou[i])
                 rows.append(dict(image_id=fid, object_idx=car.object_idx, occlusion=car.occlusion,
                                  truncation=car.truncation, detected=int(hits[i]), tal_before=counts[i,0],
                                  tal_shared=counts[i,1], tal_after=counts[i,2], **d))

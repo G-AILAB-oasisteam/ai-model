@@ -29,7 +29,9 @@ def load(root, dcfg, bcfg, split):
     ids = (root / dcfg["paths"]["splits_dir"] / f"{split}_ids.txt").read_text().split()
     with open(root / bcfg["experiment"]["out_dir"] / f"predictions_{split}.pkl", "rb") as f:
         preds = pickle.load(f)
-    return meta, [i for i in ids if i in preds], preds
+    if set(ids) != set(preds) or len(ids) != len(preds):
+        raise ValueError("Prediction cache does not cover the exact evaluation split")
+    return meta, ids, preds
 
 
 def main():
