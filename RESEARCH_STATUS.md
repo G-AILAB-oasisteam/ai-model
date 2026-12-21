@@ -68,3 +68,9 @@ b28be93 원격 일치 및 백업 재검증 후 자동 Stop 성공. API 상태 EX
 - docs/c/seed_summary.csv, paired_val.csv, direction.csv, boundary.csv 참조. CPU 재현본 outputs/c-run.HuHYYxeR에서 감사 JSON 및 15개 CSV가 시간 열 제외 허용오차 내 일치했다. 전체 45개, 격리 C 시험 12개 통과. 실행 중 셸 파일에 요약 단계를 추가해 기존 프로세스가 경계 집계 직후 구문 오류로 종료됐다. 요약·시험·비교를 해당 디렉터리에서 이어 실행했다. 재발 방지를 위해 전체 명령 블록을 시작 전에 파싱하고 HEAD를 고정하도록 수정했다. 최종 스크립트는 bash -n과 --verify로 확인했다.
 - 로컬 이력과 단계별 변경 파일의 제한된 서명 검사에서 탐지 0건. GitHub Secret Scanning 비활성. 자동 승인 검토에서 일괄 이슈 변경이 거절돼 번호와 제목을 재조회하고 C 이슈만 명시해 기록했다. 기존 B2 자료는 그대로다.
 - 이번 단계 GPU 0시간, 비용 $0. 실행 중 학습 없음. CPU 재현은 bash scripts/c_run.sh 로 시작한다. 다음 유료 실험은 승인 후 F1/F2 6회, 약 2.5~4시간($2.23~3.56) 예상. C Test 평가, 외부 검증, GPU/NPU 성능 측정은 아직 하지 않았다.
+
+### Experiment C 후속 검증 #33, #34
+
+기준 a89381f에서 B2 로컬 백업 323개 해시 재확인. #33 d740801의 docs/c/EQUAL_FP.md에 Validation 899 FP에서 TP×IoU의 Small L2 변화 −2.08%p, GT IoU Oracle +19.17%p를 기록했다. #34 11c95b2의 docs/c/MASKS.md에 Train 경계 단독 1726개, 중첩 제거 결합 1610개 유효 GT를 기록했다. H1 현재 방식은 확장하지 않고 H3는 계속 보류한다. H2의 F1/F2 비교를 먼저 수행하고, F3에는 공통 표본 대조를 추가한다.
+
+신규 두 분석을 격리 재실행해 CSV 3개 재현. 기존 재현본 포함 CSV 18개, 감사 JSON 대조 통과. 전체 테스트 49개 통과, sklearn iprint 경고 3회. 재실행은 bash scripts/c_run.sh, 해시 검증은 --verify 옵션 사용. 실행기 통합 후 전체 장시간 분석은 반복하지 않았다. 마지막 기록 커밋은 git log -1 -- RESEARCH_STATUS.md로 확인한다. 새 Test 평가·GPU 학습·RunPod 접근 없음. 현재 GPU 비용 $0, 다음 F1/F2 6회 추정 2.5~4시간, $2.23~3.56.

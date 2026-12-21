@@ -22,3 +22,9 @@ C0는 확률 보정 대조로만 유지한다. C1과 C3는 작은 L2에서 재�
 [KITTI 공식 안내](https://www.cvlibs.net/datasets/kitti/)에 따라 Andreas Geiger, Philip Lenz, Raquel Urtasun 등 KITTI 저작진의 CC BY-NC-SA 3.0 조건을 준수한다. 원본 접근은 별도로 취득해야 한다. 기업의 별도 공개 규정 및 상업적 사용 권한은 확인되지 않았다. 사용자 승인 범위의 자체 연구 코드와 문서·집계만 공개한다. 제3자 원문과 외부 구현, KITTI 영상·라벨, 원시 예측·가중치를 포함하지 않는다. 로컬 Git 서명 검사는 모든 비밀을 탐지한다는 보장이 없다.
 
 [Seed 요약](docs/c/seed_summary.csv)은 순위 실험과 DFL 실험의 Seed별 지표에서 표본 표준편차를 계산한다. scripts/c_compare.py --compare 실행경로 검사는 감사 JSON과 CSV 전체를 비교한다. 세 시간 측정 열만 제외하고 rtol 1e-7, atol 1e-9를 적용한다.
+
+## 후속 검증
+
+- [동일 오탐 분석](docs/c/EQUAL_FP.md)은 fold별 허용 FP 수를 모두 소진하도록 원점수로 동점을 해소했다. 실제 임계값을 다른 주행에 옮기는 분석은 별도다.
+- [경계 영역 대조](docs/c/MASKS.md)는 중첩 제거에 따른 보조 지도 표본 선택을 측정했다. F3는 조건부 제안으로 유지하며, 결합안을 단독 기본값으로 채택하지 않는다.
+- scripts/c_run.sh에서 equal 및 masks 단계를 추가했다. scripts/c_equal.py와 scripts/c_masks.py의 개별 재현도 가능하다.

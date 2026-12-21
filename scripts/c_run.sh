@@ -22,7 +22,7 @@ ln -s "$root/data" data
 ln -s "$root/yolo11n.pt" yolo11n.pt
 ln -s "$root/outputs/b2-backup" outputs/b2-backup
 export MPLCONFIGDIR="$dest/mpl"
-for stage in audit quality rank features direction boundary compare; do
+for stage in audit quality rank features direction boundary equal masks compare; do
     echo "$stage" >current
     "$py" "scripts/c_$stage.py" >"$stage.log" 2>&1
     echo "$stage" >>completed
