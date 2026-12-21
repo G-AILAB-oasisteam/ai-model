@@ -1,0 +1,124 @@
+permutation 7481 7481 7481 1 7481
+       image_id  drive
+split                 
+test       1123     95
+train      5236    137
+val        1122    104
+missing 0 duplicate drive/frame 0
+train val shared drives 101 same drive frames in latter 1119 within 1/2/5/10 [384, 857, 1020, 1098]
+train test shared drives 92 same drive frames in latter 1118 within 1/2/5/10 [373, 823, 981, 1073]
+val test shared drives 76 same drive frames in latter 1084 within 1/2/5/10 [112, 324, 593, 858]
+distinct PNG hashes 7481
+experiments/a_cuda 3063 1374 1104 0.7646099489095572 0.431334955464895 0.42394573685772363
+experiments/yolo11n_finetune/eval 3947 417 220 0.9677287131957353 0.9079963095699006 0.8050805702543051
+failure_type          detection_candidate  localization  low_confidence  merge_like  nms_suppression
+reason                                                                                              
+localization                            0             9               0           0                0
+low_score                               0             0             158           0                0
+matching_competition                    0             0               0          24                0
+nms_or_max_det                          0             0               0           0               10
+no_support                              5            14               0           0                0
+                      weak  covered  survived  floor_tp
+reason                                                 
+localization             9        0         0         0
+low_score               80        0       137       134
+matching_competition    24       24        24        13
+nms_or_max_det          10        0         8         8
+no_support               0        0         0         0
+max post 20
+images 134 truncated 30
+occlusion     0   1   2  3
+best                      
+[0.0, 0.01)   5   3   6  1
+[0.01, 0.05)  9  14  18  3
+[0.05, 0.1)   4   6  16  3
+[0.1, 0.2)    6  10  24  4
+[0.2, 0.25)   5   8  12  1
+floor_tp  False  True 
+survived              
+False        21      0
+True          3    134
+floor_tp  False  True 
+maxiou                
+False        13     29
+True         11    105
+floor_tp         False  True 
+max_overlap_iou              
+False               23    133
+True                 1      1
+floor_tp    False  True 
+tal_shared              
+False          17     87
+True            7     47
+                          n  low  miss
+height       occlusion                
+[0.0, 25.0)  0          364   15    16
+             1          183   20    28
+             2           75   21    30
+             3            1    0     0
+[25.0, 40.0) 0          439    3     3
+             1          397   11    12
+             2          247   35    48
+[40.0, 70.0) 0          464    0     0
+             1          348    7     7
+             2          323   16    27
+             3           24    1     4
+[70.0, inf)  0          727   11    16
+             1          343    3     6
+             2          139    4     8
+             3           93   11    15
+                       n  low  miss
+occlusion conflict                 
+0         False     1854   28    33
+          True       140    1     2
+1         False     1031   32    41
+          True       240    9    12
+2         False      400   32    40
+          True       384   44    73
+3         False      106   12    15
+          True        12    0     4
+                       size  sum      mean
+height       conflict                     
+[0.0, 25.0)  False       26   10  0.384615
+             True        49   20  0.408163
+[25.0, 40.0) False       59   15  0.254237
+             True       188   33  0.175532
+[40.0, 70.0) False      188   11  0.058511
+             True       135   16  0.118519
+[70.0, inf)  False      127    4  0.031496
+             True        12    4  0.333333
+lost all 11
+trace {'epoch': 5050, 'positive_anchors': 30837779, 'shared_anchors': 1921457, 'gt_losing_all': 29286}
+                      n         A         B
+near                                       
+(-1.0, 1.0]        1312  0.752287  0.959604
+(1.0, 5.0]         2619  0.736922  0.942726
+(5.0, 10.0]         173  0.624277  0.924855
+(10.0, 1000000.0]    63  0.603175  0.936508
+drive bootstrap [0.17951293 0.246202  ]
+unseen drive GT 0
+TAL lost all by reason {'low_score': 6, 'matching_competition': 3, 'hit': 2}
+max saved post count 56
+low score bins vs floor floor_tp      False  True 
+best                      
+[0.0, 0.01)      15      0
+[0.01, 0.05)      5     39
+[0.05, 0.1)       0     29
+[0.1, 0.2)        4     40
+[0.2, 0.25)       0     26
+pre .7 and score max overlap 116
+floor flags (array([0., 1.]), array([3655, 4102]))
+L2 standardized miss {False: 0.14658118997673936, True: 0.20227479935139975}
+L2 under 70 standardized {False: 0.17138248090830718, True: 0.1740311772994792}
+raw Car-free test frames on unseen drives [1571, 2249, 2410, 6502, 6552]
+L2 fraction of low-score vs GT 76 784
+low score by object height         sum  size
+bbox_h           
+False    53  2461
+True    105  1706
+loss full conflicts           sum  size
+conflict           
+False     129  3391
+True       91   776
+total drives 141
+thumbnail correlation 373 0.9400241754009914 0.2064040794374436 373 257 0
