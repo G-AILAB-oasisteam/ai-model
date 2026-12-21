@@ -90,3 +90,6 @@ docs/d/REPORT.md에서 F1−F2 Small L2 +1.50%p, F1−B2 −1.33%p. 채택 보�
 ### D 및 F3 준비 종료
 
 감사 81b6da4, F3 구현 0e7821a, 교사 검증 docs/d/F3.md 및 teacher.csv. F1 단독 TP 96건, B2 단독 112건. 빈 마스크 38/400개에서 F1 Recall 13.16%. F1 교사 채택은 보류한다. 63개 테스트 통과, 기존 SciPy 옵션 경고 3건. GPU 종료와 로컬 백업 검증 완료. F3 재현은 .venv/bin/python scripts/d_teacher.py, 원격 지표 검산은 .venv/bin/python scripts/d_replay.py. 최신 반영은 git log -1 -- RESEARCH_STATUS.md로 조회한다. 별도 승인 전 추가 GPU 사용 계획 없음. 다음 연구는 독립적인 고해상도 교사 검증과 훈련 전용 분기 대조다. 미완료 #12의 내용은 docs/d/ISSUES.md에 있다.
+
+## Experiment E (#38)
+B2 Validation 3 seed × 3 해상도 CPU 추론 진행. docs/e/PLAN.md 기준. GPU 미사용.
